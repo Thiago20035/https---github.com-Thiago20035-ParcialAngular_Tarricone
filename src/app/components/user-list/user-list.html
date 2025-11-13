@@ -1,0 +1,139 @@
+<div class="wrapper">
+
+  <div class="header-actions">
+    <div>
+      <h2>Usuarios</h2>
+      <div class="header-meta">Gestión de usuarios conectados a la API</div>
+    </div>
+  </div>
+
+  <div class="table-card">
+
+    <div *ngIf="errorMsg" style="color: red;">
+      {{ errorMsg }}
+    </div>
+
+    <div *ngIf="loading" class="loading-text">
+      Cargando usuarios...
+    </div>
+
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Genero</th>
+          <th>Ultima Conexion</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td>{{ u.id || u.userId }}</td>
+          <td>{{ u.firstName }}</td>
+          <td>{{ u.lastName }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.gender }}</td>
+          <td>{{ u.lastConnectedAddres }}</td>
+          <td>
+            <button class="secondary" (click)="openEditModal(u)">Editar</button>
+            <button class="danger" (click)="delete(u)">Borrar</button>
+          </td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td></td>
+          <td>
+            <input
+              [(ngModel)]="newUser.firstName"
+              [ngClass]="{ 'input-error': !newUser.firstName?.trim() }"
+            />
+          </td>
+          <td>
+            <input
+              [(ngModel)]="newUser.lastName"
+              [ngClass]="{ 'input-error': !newUser.lastName?.trim() }"
+            />
+          </td>
+          <td>
+            <input
+              [(ngModel)]="newUser.email"
+              [ngClass]="{ 'input-error': !newUser.email?.trim() }"
+            />
+          </td>
+          <td>
+            <input
+              [(ngModel)]="newUser.gender"
+              [ngClass]="{ 'input-error': !newUser.gender?.trim() }"
+            />
+          </td>
+          <td>
+            <input
+              [(ngModel)]="newUser.lastConnectedAddres"
+              [ngClass]="{ 'input-error': !newUser.lastConnectedAddres?.trim() }"
+            />
+          </td>
+          <td>
+            <button (click)="createFromFooter()">Agregar</button>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+
+  </div>
+
+</div>
+
+<div *ngIf="showModal && selectedUser" class="modal-backdrop">
+  <div class="modal">
+
+    <h3>Editar Usuario</h3>
+    <div class="modal-subtitle">Modificá los datos y guardá los cambios</div>
+    <div class="modal-header-line"></div>
+
+    <div *ngIf="errorMsg" class="modal-error">
+      {{ errorMsg }}
+    </div>
+
+    <label>Nombre</label>
+    <input
+      [(ngModel)]="selectedUser.firstName"
+      [ngClass]="{ 'input-error': !selectedUser.firstName?.trim() }"
+    />
+
+    <label>Apellido</label>
+    <input
+      [(ngModel)]="selectedUser.lastName"
+      [ngClass]="{ 'input-error': !selectedUser.lastName?.trim() }"
+    />
+
+    <label>Email</label>
+    <input
+      [(ngModel)]="selectedUser.email"
+      [ngClass]="{ 'input-error': !selectedUser.email?.trim() }"
+    />
+
+    <label>Genero</label>
+    <input
+      [(ngModel)]="selectedUser.gender"
+      [ngClass]="{ 'input-error': !selectedUser.gender?.trim() }"
+    />
+
+    <label>Ultima Conexion</label>
+    <input
+      [(ngModel)]="selectedUser.lastConnectedAddres"
+      [ngClass]="{ 'input-error': !selectedUser.lastConnectedAddres?.trim() }"
+    />
+
+    <div class="modal-actions">
+      <button class="primary" (click)="saveEdit()">Guardar</button>
+      <button class="secondary" (click)="closeModal()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
